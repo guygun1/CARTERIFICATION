@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>carterify</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav>
+<button id="play" disabled>play transformation</button>
+<label class="check"><input id="reverse" type="checkbox"><span></span>reverse</label>
+<label>speed: <input id="speed" type="range" min="0.25" max="3" step="0.05" value="1"><output id="speedv">1.00×</output></label>
+<i></i>
+<button id="gif" disabled>save gif</button>
+<button id="video" disabled>save video</button>
+<button id="png" disabled>save png</button>
+<i></i>
+<label>resolution: <select id="res">
+<option value="6">64</option>
+<option value="7">128</option>
+<option value="8" selected>256</option>
+<option value="9">512</option>
+<option value="10">1024</option>
+<option value="11">2048 (slow)</option>
+<option value="12">4096 · 4k (very slow)</option>
+</select></label>
+<label>quality: <select id="quality">
+<option value="1500">fast</option>
+<option value="5000" selected>balanced</option>
+<option value="15000">max</option>
+</select></label>
+<label>locality: <input id="pw" type="range" min="0" max="2" step="0.01" value="0.1"><output id="pwv">0.10</output></label>
+<i></i>
+<label>choose preset: <select id="preset">
+<option value="sunset">sunset</option>
+<option value="ocean">ocean</option>
+<option value="galaxy">galaxy</option>
+<option value="meadow">meadow</option>
+<option value="glass">stained glass</option>
+<option value="custom" hidden>your image</option>
+</select></label>
+<button id="new" class="outline">carterify new image</button>
+<input id="file" type="file" accept="image/*" hidden>
+<span id="status">loading…</span>
+</nav>
+<div id="prog"></div>
+<div id="stage">
+<canvas id="cpu"></canvas>
+<canvas id="gpu" hidden></canvas>
+</div>
+<footer>inspired by <a href="https://obamify.com/" target="_blank" rel="noopener">obamify</a> by <a href="https://github.com/Spu7Nix/obamify" target="_blank" rel="noopener">Spu7Nix</a></footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>
