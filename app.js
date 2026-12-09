@@ -1,6 +1,6 @@
 const $ = id => document.getElementById(id);
 const stage = $('stage'), gcv = $('gpu'), ccv = $('cpu'), c2 = ccv.getContext('2d');
-const ui = { preset: $('preset'), gif: $('gif'), speed: $('speed'), speedv: $('speedv'), play: $('play'), reverse: $('reverse'), video: $('video'), png: $('png'), res: $('res'), quality: $('quality'), pw: $('pw'), pwv: $('pwv'), neu: $('new'), file: $('file'), status: $('status'), prog: $('prog') };
+const ui = { who: $('who'), preset: $('preset'), gif: $('gif'), speed: $('speed'), speedv: $('speedv'), play: $('play'), reverse: $('reverse'), video: $('video'), png: $('png'), res: $('res'), quality: $('quality'), pw: $('pw'), pwv: $('pwv'), neu: $('new'), file: $('file'), status: $('status'), prog: $('prog') };
 
 const SOLVE = `
 struct P { mask: u32, seed: u32, temp: f32, pw: f32, lg: u32, ox: u32, oy: u32 }
@@ -546,6 +546,22 @@ function download(blob, name) {
   setTimeout(() => URL.revokeObjectURL(a.href), 2000);
 }
 
+const TARGETS = { carter: ['target.jpg', 'carterify'], kirk: ['targets/kirk.jpg', 'kirkify'] };
+
+async function useTarget(who) {
+  const [file, verb] = TARGETS[who];
+  try {
+    target = await loadImage(file);
+  } catch {
+    setStatus(`missing ${file}`);
+    ui.who.value = who === 'carter' ? 'kirk' : 'carter';
+    return;
+  }
+  ui.neu.textContent = `${verb} new image`;
+  if (source) run(); else showTarget();
+}
+
+ui.who.addEventListener('change', () => useTarget(ui.who.value));
 ui.neu.addEventListener('click', () => ui.file.click());
 ui.preset.addEventListener('change', () => ui.preset.value !== 'custom' && usePreset(ui.preset.value));
 ui.file.addEventListener('change', () => { if (ui.file.files[0]) setSource(ui.file.files[0]); ui.file.value = ''; });
